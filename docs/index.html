@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#102c3a">
+    <meta name="invoice-api" content="https://bear88130-invoice-api.bear88130.chatgpt.site/api/invoices">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://bear88130-invoice-api.bear88130.chatgpt.site; base-uri 'none'; form-action 'none'">
+    <title>發票查詢</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap">
+        <h1>發票查詢</h1>
+        <p>用發票存摺金鑰查詢已歸戶的雲端發票。</p>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <form class="panel" id="connect" novalidate>
+        <label for="key">發票存摺金鑰</label>
+        <div class="key-field">
+          <input id="key" type="password" placeholder="inv_" aria-describedby="key-help"
+            autocomplete="off" autocapitalize="none" spellcheck="false" required>
+          <button id="toggle" type="button" aria-controls="key">顯示</button>
+        </div>
+        <p class="help" id="key-help">到發票存摺 App 的「個人設定 → 隱私與通知 → 我的金鑰」取得。</p>
+        <button class="primary" id="connect-button" type="submit">連線並查詢</button>
+      </form>
+
+      <section class="panel" id="query" aria-label="查詢期別" hidden>
+        <form id="period-form" novalidate>
+          <div class="query-heading">
+            <label for="period">發票期別</label>
+            <button id="disconnect" type="button" class="text-button">清除金鑰</button>
+          </div>
+          <div class="query-fields">
+            <input id="period" type="text" inputmode="numeric" maxlength="5" placeholder="11512"
+              aria-describedby="period-help" autocomplete="off" required>
+            <button class="primary" id="search" type="submit">查詢</button>
+            <button class="secondary" id="current" type="button">查當期</button>
+          </div>
+          <p class="help" id="period-help">期別以民國年加上兩碼偶數月表示，例如 11512 為 2026 年 11–12 月。</p>
+        </form>
+      </section>
+
+      <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+
+      <section id="results" aria-labelledby="result-heading" hidden>
+        <div class="results-heading">
+          <h2 id="result-heading">發票清單</h2>
+          <p id="result-count"></p>
+        </div>
+        <ul class="invoices" id="invoices"></ul>
+        <p id="empty" class="empty" hidden>這一期沒有查到發票。</p>
+        <nav class="pagination" id="pagination" aria-label="發票分頁" hidden>
+          <button class="secondary" id="previous" type="button">上一頁</button>
+          <span id="page-info"></span>
+          <button class="secondary" id="next" type="button">下一頁</button>
+        </nav>
+      </section>
+
+      <p class="privacy">金鑰只在目前分頁使用，重新整理或清除金鑰後需重新輸入。</p>
+      <noscript><p>請開啟 JavaScript 以查詢發票。</p></noscript>
+    </main>
+  </body>
+</html>

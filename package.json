@@ -1,0 +1,18 @@
+{
+  "name": "invos-invoice-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "build:backend": "esbuild backend/worker.js --bundle --platform=browser --conditions=workerd --format=esm --minify --legal-comments=inline --outfile=dist/server/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
