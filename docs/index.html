@@ -8,8 +8,8 @@
     <meta name="invoice-api" content="https://bear88130-invoice-api.bear88130.chatgpt.site/api/invoices">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://bear88130-invoice-api.bear88130.chatgpt.site; base-uri 'none'; form-action 'none'">
     <title>發票查詢</title>
-    <link rel="stylesheet" href="./styles.css">
-    <script src="./app.js" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=annual">
+    <script src="./app.js?v=annual" type="module"></script>
   </head>
   <body>
     <header class="masthead">
@@ -45,9 +45,58 @@
           </div>
           <p class="help" id="period-help">期別以民國年加上兩碼偶數月表示，例如 11512 為 2026 年 11–12 月。</p>
         </form>
+        <form id="year-form" class="year-form">
+          <label for="year">年度查詢</label>
+          <div class="query-fields">
+            <div class="select-field"><select id="year"></select></div>
+            <button class="primary" id="search-year" type="submit">查整年</button>
+            <button class="secondary" id="cancel-year" type="button" hidden>取消</button>
+          </div>
+        </form>
       </section>
 
       <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+
+      <section id="annual-results" aria-labelledby="annual-heading" hidden>
+        <div class="results-heading">
+          <h2 id="annual-heading">年度消費</h2>
+          <p id="annual-count"></p>
+        </div>
+        <div class="panel annual-overview" id="annual-overview">
+          <div>
+            <p class="help">消費總額</p>
+            <p class="annual-total" id="annual-total"></p>
+            <p class="help" id="annual-missing" hidden></p>
+          </div>
+          <div class="annual-controls">
+            <div id="currency-control" hidden>
+              <label for="annual-currency">幣別</label>
+              <div class="select-field"><select id="annual-currency"></select></div>
+            </div>
+            <div>
+              <label for="annual-sort">金額排序</label>
+              <div class="select-field">
+                <select id="annual-sort">
+                  <option value="desc">高到低</option>
+                  <option value="asc">低到高</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p id="annual-empty" class="empty" hidden>這一年沒有查到發票。</p>
+        <div id="annual-breakdown">
+          <h3 class="annual-subheading">分類明細</h3>
+          <p class="help annual-share-help">分類占比依所選幣別的年度總額計算。</p>
+          <div id="annual-categories" class="categories"></div>
+          <section class="panel annual-ranking" aria-labelledby="top-heading">
+            <h3 id="top-heading">最常購買品項前三名</h3>
+            <p class="help">按品項出現的發票張數排名。</p>
+            <ol class="ranking" id="annual-top"></ol>
+            <p class="help" id="annual-top-empty" hidden>這一年沒有可用的品項名稱。</p>
+          </section>
+        </div>
+      </section>
 
       <section id="results" aria-labelledby="result-heading" hidden>
         <div class="results-heading">

@@ -11,7 +11,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; min-width: 17.5rem; }
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 button { cursor: pointer; font-weight: 700; }
 button:disabled { cursor: default; opacity: .55; }
 
@@ -40,7 +40,7 @@ input { width: 100%; min-height: 3rem; padding: .55rem .75rem; }
 .key-field button { min-width: 4.3rem; border: 0; border-left: 1px solid var(--line); background: #e7f0ed; color: #154d42; }
 .key-field button:focus-visible { outline-offset: -4px; }
 
-button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid #126c5b; outline-offset: 3px; }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid #126c5b; outline-offset: 3px; }
 .help, .privacy { font-size: .875rem; color: var(--muted); margin: .6rem 0 0; }
 .privacy { text-align: center; margin-top: 1.325rem; }
 
@@ -68,6 +68,7 @@ summary.invoice-summary { cursor: pointer; list-style: none; }
 summary.invoice-summary::-webkit-details-marker { display: none; }
 .seller { display: block; overflow-wrap: anywhere; font-weight: 750; }
 .invoice-meta { display: block; color: var(--muted); font-size: .875rem; overflow-wrap: anywhere; }
+.invoice-share { text-align: end; font-variant-numeric: tabular-nums; }
 .invoice-amount { display: block; font-weight: 750; font-variant-numeric: tabular-nums; text-align: end; }
 .invoice-action { display: block; color: #176757; font-size: .875rem; text-align: end; }
 .prize { margin-top: .25rem; display: block; color: #185940; font-size: .875rem; font-weight: 700; }
@@ -76,6 +77,56 @@ summary.invoice-summary::-webkit-details-marker { display: none; }
 .item span { overflow-wrap: anywhere; }
 .item small { font-size: .875rem; color: var(--muted); }
 .pagination { display: flex; align-items: center; justify-content: space-between; gap: .4rem; text-align: center; margin-top: 1rem; }
+
+.year-form { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; }
+.select-field { position: relative; min-width: 0; }
+.select-field::after {
+  content: "";
+  position: absolute;
+  right: .85rem;
+  top: calc(50% - .24rem);
+  width: .45rem;
+  height: .45rem;
+  border: solid #49616a;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.select-field select {
+  appearance: none;
+  width: 100%;
+  min-height: 3rem;
+  padding: .55rem 2rem .55rem .75rem;
+  color: inherit;
+  background: #f7faf9;
+  border: 1px solid #859f9c;
+  border-radius: .55rem;
+}
+.annual-overview { margin-top: .65rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.annual-overview .help:first-child { margin-top: 0; }
+.annual-total { font-size: clamp(1.65rem, 6vw, 2.15rem); font-weight: 800; line-height: 1.16; font-variant-numeric: tabular-nums; margin: .15rem 0 0; }
+.annual-controls { display: flex; flex-wrap: wrap; gap: .65rem; }
+.annual-controls label { font-size: .875rem; }
+.annual-subheading { margin: 1.25rem 0 0; font-size: 1.05rem; }
+.annual-share-help { margin: .2rem 0 .6rem; }
+.categories { display: grid; gap: .6rem; }
+.category { background: #fff; border: 1px solid var(--line); border-radius: .75rem; }
+.category-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .5rem; padding: .85rem 1rem; cursor: pointer; list-style: none; }
+.category-summary::-webkit-details-marker { display: none; }
+.category-name { display: block; font-weight: 750; overflow-wrap: anywhere; }
+.category-meta { display: block; color: var(--muted); font-size: .875rem; }
+.category-bar { grid-column: 1 / -1; width: 100%; height: .45rem; appearance: none; border: 0; border-radius: 1rem; background: #e3eeea; }
+.category-bar::-webkit-progress-bar { border-radius: 1rem; background: #e3eeea; }
+.category-bar::-webkit-progress-value { border-radius: 1rem; background: var(--teal); }
+.category-bar::-moz-progress-bar { border-radius: 1rem; background: var(--teal); }
+.category .invoices { margin: 0; padding: .55rem .7rem .7rem; border-top: 1px solid var(--line); }
+.annual-ranking { margin-top: 1rem; }
+.annual-ranking h3 { margin: 0; font-size: 1.05rem; }
+.annual-ranking .help { margin: .2rem 0 .65rem; }
+.ranking { list-style-position: inside; padding: 0; margin: 0; }
+.ranking li { padding: .45rem 0; border-top: 1px solid var(--line); }
+.ranking-name { overflow-wrap: anywhere; font-weight: 650; }
+.ranking-count { color: var(--muted); font-size: .875rem; margin-inline-start: .55rem; white-space: nowrap; }
 
 @media (max-width: 25rem) {
   .query-fields .primary, .query-fields .secondary { padding-inline: .65rem; }

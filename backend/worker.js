@@ -9,6 +9,7 @@ function invoiceRow(invoice) {
     number: invoice.invoice_number,
     date: invoice.invoice_datetime,
     seller: invoice.seller?.name || invoice.seller?.parent_name || '',
+    category: typeof invoice.seller?.category === 'string' ? invoice.seller.category.trim() : '',
     price: invoice.price,
     currency: invoice.currency || 'TWD',
     prize: invoice.winning_amount,
