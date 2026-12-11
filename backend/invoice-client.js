@@ -17,7 +17,8 @@ export async function connectInvoiceMcp(token, { url = endpoint } = {}) {
   const client = new Client({ name: 'invos-invoice-mcp-demo', version: '1.0.0' });
   const transport = new StreamableHTTPClientTransport(url, {
     authProvider: { token: async () => token },
-    requestInit: { redirect: 'error' },
+    redirectPolicy: 'same-origin',
+    requestInit: { redirect: 'manual' },
   });
 
   try {
